@@ -73,15 +73,21 @@ async function checkLocalReferences(filename, siteRoot) {
 
 await assertMissing(path.join(outputDir, 'procurement.html'));
 await assertMissing(path.join(outputDir, 'partners.html'));
+await assertMissing(path.join(outputDir, 'case-studies.html'));
 await assertFile(path.join(proposalDir, 'procurement.html'));
 await assertFile(path.join(proposalDir, 'partners.html'));
+await assertFile(path.join(proposalDir, 'case-studies.html'));
 
 const currentHome = await readFile(path.join(outputDir, 'index.html'), 'utf8');
 const proposalHome = await readFile(path.join(proposalDir, 'index.html'), 'utf8');
-if (currentHome.includes('procurement.html') || currentHome.includes('partners.html')) {
+if (currentHome.includes('procurement.html')
+  || currentHome.includes('partners.html')
+  || currentHome.includes('case-studies.html')) {
   throw new Error('Current build exposes proposal-only pages.');
 }
-if (!proposalHome.includes('procurement.html') || !proposalHome.includes('partners.html')) {
+if (!proposalHome.includes('procurement.html')
+  || !proposalHome.includes('partners.html')
+  || !proposalHome.includes('case-studies.html')) {
   throw new Error('Proposal build is missing proposal-only navigation.');
 }
 if (!proposalHome.includes('name="robots" content="noindex,nofollow"')) {
@@ -103,12 +109,13 @@ const proposalPages = emittedHtml
 if (currentPages.join(',') !== 'index.html,journey.html') {
   throw new Error(`Unexpected current routes: ${currentPages.join(', ')}`);
 }
-if (proposalPages.join(',') !== 'index.html,journey.html,partners.html,procurement.html') {
+if (proposalPages.join(',') !== 'case-studies.html,index.html,journey.html,partners.html,procurement.html') {
   throw new Error(`Unexpected proposal routes: ${proposalPages.join(', ')}`);
 }
 
 const procurement = await readFile(path.join(proposalDir, 'procurement.html'), 'utf8');
 const partners = await readFile(path.join(proposalDir, 'partners.html'), 'utf8');
+const caseStudies = await readFile(path.join(proposalDir, 'case-studies.html'), 'utf8');
 if ((procurement.match(/<details class="stage"/g) || []).length !== 5) {
   throw new Error('Procurement guide must contain five stages.');
 }
@@ -159,6 +166,29 @@ if (/\b(?:illustrative|fictional|example|proposal|claimed)\b/i.test(partnerMainA
 if (partners.includes('class="card-status"') || partners.includes('class="status-pill"')) {
   throw new Error('Partner cards and page header must not repeat proposal status labels.');
 }
+if ((caseStudies.match(/<article class="case-study"/g) || []).length !== 2) {
+  throw new Error('Country case studies page must contain two studies.');
+}
+for (const country of ['Tembala', 'Navira']) {
+  if (!caseStudies.includes(country)) {
+    throw new Error(`Missing fictional case-study country: ${country}`);
+  }
+}
+for (const country of ['Sri Lanka', 'Philippines']) {
+  if (caseStudies.includes(country)) {
+    throw new Error(`Real country remains in the proposal case studies: ${country}`);
+  }
+}
+if ((caseStudies.match(/<aside class="concept-note"/g) || []).length !== 1) {
+  throw new Error('Country case studies proposal must contain one concept banner.');
+}
+const caseMainAndFooter = caseStudies.match(/<main id="content">[\s\S]*?<\/footer>/)?.[0] || '';
+if (/\b(?:illustrative|fictional|example|proposal|claimed)\b/i.test(caseMainAndFooter)) {
+  throw new Error('Case-study qualifiers must appear only in the top concept banner.');
+}
+if ((procurement.match(/href="case-studies\.html"/g) || []).length < 4) {
+  throw new Error('Procurement guide must link its case-study resources to the case studies page.');
+}
 
 for (const filename of emittedHtml) {
   const siteRoot = filename.startsWith(proposalDir) ? proposalDir : outputDir;
@@ -186,8 +216,10 @@ if (sitesBuild.status !== 0) {
 const sitesWorkerPath = path.join(root, 'dist', 'server', 'index.js');
 await assertMissing(path.join(root, 'dist', 'client', 'procurement.html'));
 await assertMissing(path.join(root, 'dist', 'client', 'partners.html'));
+await assertMissing(path.join(root, 'dist', 'client', 'case-studies.html'));
 await assertFile(path.join(root, 'dist', 'client', 'proposal', 'procurement.html'));
 await assertFile(path.join(root, 'dist', 'client', 'proposal', 'partners.html'));
+await assertFile(path.join(root, 'dist', 'client', 'proposal', 'case-studies.html'));
 await assertFile(sitesWorkerPath);
 
 const worker = (await import(pathToFileURL(sitesWorkerPath))).default;

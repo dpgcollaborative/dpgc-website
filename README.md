@@ -5,7 +5,7 @@ Main website for the DPG Collaborative for Digital Public Services.
 The source in `site/` produces two versions:
 
 - `npm run build:current` builds the realistic two-page site to `dist/current`.
-- `npm run build:proposal` adds the indicative Procurement and Partners pages at `dist/proposal`.
+- `npm run build:proposal` adds the indicative Case Studies, Procurement and Partners pages at `dist/proposal`.
 - `npm run build:all` assembles both versions locally, with the realistic site at `dist/site` and the proposal concept at `dist/site/proposal`.
 - `npm run build:sites` packages the realistic site with the proposal at `/proposal/` for Sites.
 

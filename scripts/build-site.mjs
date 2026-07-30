@@ -7,7 +7,13 @@ const sourceDir = path.join(root, 'site');
 const distDir = path.join(root, 'dist');
 const pagesByVariant = {
   current: new Set(['index.html', 'journey.html']),
-  proposal: new Set(['index.html', 'journey.html', 'procurement.html', 'partners.html']),
+  proposal: new Set([
+    'index.html',
+    'journey.html',
+    'case-studies.html',
+    'procurement.html',
+    'partners.html',
+  ]),
 };
 const variants = new Set(['current', 'proposal', 'all']);
 
