@@ -113,7 +113,7 @@ if ((procurement.match(/<details class="stage"/g) || []).length !== 5) {
   throw new Error('Procurement guide must contain five stages.');
 }
 if ((partners.match(/<article class="partner-card"/g) || []).length !== 8) {
-  throw new Error('Partner concept must contain eight illustrative listings.');
+  throw new Error('Partner directory must contain eight listings.');
 }
 const fictionalPartnerNames = [
   'Northstar Civic Labs',
@@ -145,8 +145,19 @@ for (const name of replacedPartnerNames) {
     throw new Error(`Real partner name remains in the proposal directory: ${name}`);
   }
 }
-if ((partners.match(/Fictional example listing\./g) || []).length !== 8) {
-  throw new Error('Every proposal partner must be labelled as a fictional example.');
+if ((partners.match(/<aside class="concept-note"/g) || []).length !== 1) {
+  throw new Error('Partner proposal must contain one concept banner.');
+}
+if ((partners.match(/<b>Base<\/b>/g) || []).length !== 8
+  || (partners.match(/<b>Experience<\/b>/g) || []).length !== 8) {
+  throw new Error('Partner cards must use normal Base and Experience labels.');
+}
+const partnerMainAndFooter = partners.match(/<main id="content">[\s\S]*?<\/footer>/)?.[0] || '';
+if (/\b(?:illustrative|fictional|example|proposal|claimed)\b/i.test(partnerMainAndFooter)) {
+  throw new Error('Proposal qualifiers must appear only in the top concept banner.');
+}
+if (partners.includes('class="card-status"') || partners.includes('class="status-pill"')) {
+  throw new Error('Partner cards and page header must not repeat proposal status labels.');
 }
 
 for (const filename of emittedHtml) {
