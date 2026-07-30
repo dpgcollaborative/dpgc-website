@@ -119,8 +119,11 @@ if ((partners.match(/<article class="partner-card"/g) || []).length !== 8) {
 for (const filename of emittedHtml) {
   const siteRoot = filename.startsWith(proposalDir) ? proposalDir : outputDir;
   await checkLocalReferences(filename, siteRoot);
+  const html = await readFile(filename, 'utf8');
+  if (!html.includes('https://dpgcollaborative.org/assets/img/og.png')) {
+    throw new Error(`Page is missing the custom-domain social image URL: ${filename}`);
+  }
   if (filename.startsWith(proposalDir)) {
-    const html = await readFile(filename, 'utf8');
     if (!html.includes('name="robots" content="noindex,nofollow"')) {
       throw new Error(`Proposal page is missing noindex metadata: ${filename}`);
     }
