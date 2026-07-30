@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Publishes the static site in ./site to GitHub Pages on every push to main.
+# Publishes only the realistic two-page site. The proposal concept is built and
+# checked separately so future-state content cannot replace the public site.
 # Requires repo Settings → Pages → Source = "GitHub Actions" (one-time setup).
 
 on:
@@ -31,10 +32,21 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify both site versions
+        run: npm test
+
+      - name: Build realistic site
+        run: npm run build:current
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist/current
 
       - name: Deploy to GitHub Pages
         id: deployment

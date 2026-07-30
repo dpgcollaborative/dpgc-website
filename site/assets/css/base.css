@@ -37,6 +37,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .brand b{font-weight:600;font-size:15px;letter-spacing:-0.01em}
 .brand span{display:block;font-size:10.5px;color:#8fa6bd;letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
 .nlinks{display:flex;gap:30px;align-items:center}
+[data-site-variant="proposal"] .nlinks{gap:20px}
 .nlinks a{color:#c2d2e2;font-size:13.5px;font-weight:500}
 .nlinks a:hover{color:#fff}
 .nlinks a.active{color:#fff}
@@ -48,7 +49,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .nav-burger svg{width:20px;height:20px;display:block}
 .nav-burger:hover{background:rgba(255,255,255,.08)}
 
-@media(max-width:820px){
+@media(max-width:1040px){
   .nav-burger{display:inline-flex;align-items:center;justify-content:center}
   /* Links drop into a panel under the bar; the bar keeps brand + burger. */
   .nlinks{
@@ -61,7 +62,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
     max-height:0;overflow:hidden;visibility:hidden;
     transition:max-height .24s ease,visibility 0s linear .24s;
   }
-  nav.open .nlinks{max-height:340px;visibility:visible;transition:max-height .26s ease}
+  nav.open .nlinks{max-height:calc(100vh - 64px);overflow-y:auto;visibility:visible;transition:max-height .26s ease}
   .nlinks a{padding:13px 32px;font-size:15px}
   .nlinks a:hover{background:rgba(255,255,255,.06)}
   .nbtn{border:none;border-radius:0;color:#5fd6d6 !important;padding:13px 32px}
@@ -82,6 +83,17 @@ section{padding:88px 0}
 h2{font-size:clamp(26px,3.2vw,38px);max-width:24ch;margin-bottom:18px}
 .section-lede{font-size:17px;color:var(--muted);max-width:66ch}
 .alt{background:var(--paper)}
+
+/* ---- Proposal status ---- */
+.concept-note{background:#e3f4f4;border-bottom:1px solid #b9dddd;color:#174b4b}
+.concept-note .wrap{display:flex;align-items:flex-start;gap:12px;padding-top:11px;padding-bottom:11px;font-size:12.5px}
+.concept-note b{color:var(--teal-deep);white-space:nowrap}
+.concept-note p{max-width:80ch}
+@media(max-width:560px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .concept-note .wrap{display:block}
+  .concept-note b{display:block;margin-bottom:2px}
+}
 
 /* ---- Footer ---- */
 footer{background:#081726;color:#8ba0b5;padding:54px 0 40px;font-size:13.5px}

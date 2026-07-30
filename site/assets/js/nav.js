@@ -11,6 +11,7 @@
   function setOpen(open) {
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
 
   burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
