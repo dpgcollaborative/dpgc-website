@@ -137,13 +137,15 @@ if (sitesBuild.status !== 0) {
 }
 
 const sitesWorkerPath = path.join(root, 'dist', 'server', 'index.js');
-await assertFile(path.join(root, 'dist', 'client', 'procurement.html'));
-await assertFile(path.join(root, 'dist', 'client', 'partners.html'));
+await assertMissing(path.join(root, 'dist', 'client', 'procurement.html'));
+await assertMissing(path.join(root, 'dist', 'client', 'partners.html'));
+await assertFile(path.join(root, 'dist', 'client', 'proposal', 'procurement.html'));
+await assertFile(path.join(root, 'dist', 'client', 'proposal', 'partners.html'));
 await assertFile(sitesWorkerPath);
 
 const worker = (await import(pathToFileURL(sitesWorkerPath))).default;
 let forwardedUrl = '';
-const request = new Request('https://preview.example/partners.html');
+const request = new Request('https://preview.example/proposal/partners.html');
 const response = await worker.fetch(request, {
   ASSETS: {
     fetch(forwardedRequest) {
@@ -156,4 +158,4 @@ if (forwardedUrl !== request.url || response.status !== 200) {
   throw new Error('Sites worker did not forward the request to the static asset binding.');
 }
 
-console.log('Verified both variants, route boundaries, local references, and the private preview package.');
+console.log('Verified both variants, route boundaries, local references, and the Sites package.');

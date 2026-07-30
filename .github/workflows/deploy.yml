@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Publishes only the realistic two-page site. The proposal concept is built and
-# checked separately so future-state content cannot replace the public site.
+# Publishes the realistic two-page site at the root and the unindexed proposal
+# concept under /proposal/.
 # Requires repo Settings → Pages → Source = "GitHub Actions" (one-time setup).
 
 on:
@@ -40,13 +40,13 @@ jobs:
       - name: Verify both site versions
         run: npm test
 
-      - name: Build realistic site
-        run: npm run build:current
+      - name: Build realistic site and proposal preview
+        run: npm run build:all
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/current
+          path: dist/site
 
       - name: Deploy to GitHub Pages
         id: deployment

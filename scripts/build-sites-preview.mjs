@@ -8,7 +8,7 @@ const distDir = path.join(root, 'dist');
 
 await rm(distDir, { recursive: true, force: true });
 
-const build = spawnSync(process.execPath, ['scripts/build-site.mjs', 'proposal'], {
+const build = spawnSync(process.execPath, ['scripts/build-site.mjs', 'all'], {
   cwd: root,
   encoding: 'utf8',
 });
@@ -17,7 +17,7 @@ if (build.status !== 0) {
   process.exit(build.status || 1);
 }
 
-await rename(path.join(distDir, 'proposal'), path.join(distDir, 'client'));
+await rename(path.join(distDir, 'site'), path.join(distDir, 'client'));
 await mkdir(path.join(distDir, 'server'), { recursive: true });
 await writeFile(
   path.join(distDir, 'server', 'index.js'),
@@ -29,4 +29,4 @@ await writeFile(
 `,
 );
 
-console.log('Built proposal preview for Sites at dist/client.');
+console.log('Built the realistic site with its proposal preview for Sites at dist/client.');

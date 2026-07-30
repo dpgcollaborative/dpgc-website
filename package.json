@@ -7,7 +7,7 @@
     "build:current": "node scripts/build-site.mjs current",
     "build:proposal": "node scripts/build-site.mjs proposal",
     "build:all": "node scripts/build-site.mjs all",
-    "build:sites:proposal": "node scripts/build-sites-preview.mjs",
+    "build:sites": "node scripts/build-sites-preview.mjs",
     "test": "node scripts/test-site.mjs"
   }
 }
