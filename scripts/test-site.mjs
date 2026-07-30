@@ -115,6 +115,39 @@ if ((procurement.match(/<details class="stage"/g) || []).length !== 5) {
 if ((partners.match(/<article class="partner-card"/g) || []).length !== 8) {
   throw new Error('Partner concept must contain eight illustrative listings.');
 }
+const fictionalPartnerNames = [
+  'Northstar Civic Labs',
+  'Bluehaven Digital Services',
+  'Meridian Health Commons',
+  'Openfield Data Cooperative',
+  'CivicBridge Payments Lab',
+  'Archipelago Systems',
+  'PublicStack Foundation',
+  'Atlas Government Technology',
+];
+for (const name of fictionalPartnerNames) {
+  if (!partners.includes(`<h3 class="partner-name">${name}</h3>`)) {
+    throw new Error(`Missing fictional partner name: ${name}`);
+  }
+}
+const replacedPartnerNames = [
+  'HISP Centre',
+  'Beyond Essential Systems',
+  'Jembi Health Systems',
+  'Ona',
+  'OpenG2P Implementation Hub',
+  'Newlogic',
+  'eGovernments Foundation',
+  'Thoughtworks Public Sector',
+];
+for (const name of replacedPartnerNames) {
+  if (partners.includes(`<h3 class="partner-name">${name}</h3>`)) {
+    throw new Error(`Real partner name remains in the proposal directory: ${name}`);
+  }
+}
+if ((partners.match(/Fictional example listing\./g) || []).length !== 8) {
+  throw new Error('Every proposal partner must be labelled as a fictional example.');
+}
 
 for (const filename of emittedHtml) {
   const siteRoot = filename.startsWith(proposalDir) ? proposalDir : outputDir;
