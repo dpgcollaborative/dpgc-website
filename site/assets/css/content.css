@@ -1,6 +1,6 @@
 /* ============================================================
    content.css - proposal-only content pages.
-   These pages reuse the main site system for case studies, procurement
+   These pages reuse the main site system for case studies, delivery guide
    and the partner ecosystem.
    ============================================================ */
 
@@ -33,56 +33,116 @@
 }
 .context-card b{display:block;color:var(--teal-deep);font-size:13px;margin-bottom:4px}
 
-/* ---- Procurement roadmap ---- */
-.stage-list{display:grid;gap:14px;counter-reset:stage}
-.stage{
-  counter-increment:stage;border:1px solid var(--line);border-radius:12px;
-  background:#fff;overflow:hidden;box-shadow:0 9px 30px -28px rgba(11,31,51,.8);
+/* ---- Delivery guide ---- */
+.delivery-page{background:var(--paper)}
+.delivery-page nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 12px 36px -34px rgba(11,31,51,.9)}
+.delivery-page nav .brand{color:var(--ink)}
+.delivery-page nav .brand span{color:#7d8b98}
+.delivery-page .nlinks a{color:#6a7885}
+.delivery-page .nlinks a:hover{color:var(--ink)}
+.delivery-page .nlinks a.active{background:var(--teal);color:#fff;padding:8px 13px;border-radius:7px}
+.delivery-page .nbtn{border-color:#cbd8e2;color:var(--teal-deep) !important}
+.delivery-page .nbtn:hover{background:#eefafa;border-color:#9fd6d6}
+.delivery-page .nav-burger{color:var(--slate);border-color:#cbd8e2}
+.delivery-intro{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.delivery-intro .wrap{padding-top:42px;padding-bottom:32px}
+.delivery-intro .tag{color:var(--teal-deep);margin-bottom:10px}
+.delivery-intro h1{font-size:clamp(30px,3vw,38px);max-width:none;margin-bottom:8px}
+.delivery-intro .lede{color:var(--muted);font-size:17px;max-width:88ch}
+.delivery-section{padding:40px 0 70px;background:var(--paper)}
+.delivery-guide{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 20px 60px -52px rgba(11,31,51,.8);overflow:hidden;padding-bottom:28px;
 }
-.stage summary{
-  display:grid;grid-template-columns:58px minmax(0,1fr) 28px;align-items:center;
-  gap:16px;padding:22px 24px;cursor:pointer;list-style:none;
+.delivery-stage-rail{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  margin:28px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;overflow:hidden;
 }
-.stage summary::-webkit-details-marker{display:none}
-.stage summary::before{
-  content:counter(stage,decimal-leading-zero);width:44px;height:44px;border-radius:9px;
-  display:grid;place-items:center;background:var(--paper-2);color:var(--teal-deep);
-  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+.delivery-stage-tab{
+  --stage-bg:#f5f7f7;
+  position:relative;min-height:72px;border:0;border-right:1px solid var(--line);
+  background:var(--stage-bg);padding:17px 22px 17px 26px;text-align:left;
+  color:var(--ink);font-family:inherit;cursor:pointer;
 }
-.stage summary::after{
-  content:"+";width:28px;height:28px;border:1px solid var(--line);border-radius:50%;
-  display:grid;place-items:center;color:var(--teal-deep);font-size:19px;line-height:1;
+.delivery-stage-tab:last-child{border-right:0}
+.delivery-stage-tab:not(:last-child)::before,
+.delivery-stage-tab:not(:last-child)::after{
+  content:"";position:absolute;top:0;width:0;height:0;border-top:36px solid transparent;
+  border-bottom:36px solid transparent;pointer-events:none;
 }
-.stage[open] summary{background:var(--paper)}
-.stage[open] summary::after{content:"−"}
-.stage-title{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.stage-kicker{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:400}
-.stage-body{padding:28px 30px 34px;border-top:1px solid var(--line)}
-.stage-objective{font-size:17px;max-width:78ch;margin-bottom:26px;color:var(--slate)}
-.activity-list{display:grid;gap:18px}
-.activity{
-  display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);
-  border:1px solid var(--line);border-radius:10px;overflow:hidden;
+.delivery-stage-tab:not(:last-child)::before{right:-18px;border-left:18px solid var(--line);z-index:2}
+.delivery-stage-tab:not(:last-child)::after{right:-17px;border-left:17px solid var(--stage-bg);z-index:3}
+.delivery-stage-tab:hover{--stage-bg:#eef2f1}
+.delivery-stage-tab.active{--stage-bg:var(--teal);color:#fff;z-index:4}
+.delivery-stage-tab.active .delivery-stage-num{color:#d9ffff}
+.delivery-stage-num{
+  display:block;margin-bottom:5px;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;font-weight:600;color:#a6b0b8;
 }
-.activity-title{padding:22px;background:var(--paper);font-size:14px;font-weight:600}
-.activity-title span{
-  display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;
-  color:var(--teal-deep);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;
+.delivery-stage-name{display:block;font-size:14.5px;font-weight:650;line-height:1.2}
+.delivery-stage-panel[hidden]{display:none}
+.delivery-stage-objective{
+  margin:0 28px 26px;padding-left:14px;border-left:3px solid var(--teal);
+  color:var(--muted);font-size:15px;max-width:92ch;
 }
-.asset-columns{display:grid;grid-template-columns:1fr 1fr}
-.asset-group{padding:20px 22px}
-.asset-group + .asset-group{border-left:1px solid var(--line)}
-.asset-group h4{
-  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--teal-deep);margin-bottom:11px;
+.delivery-stage-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);
+  gap:32px;padding:0 28px;
 }
-.asset-group.partner h4{color:#2f5f8a}
-.asset-list{list-style:none;display:grid;gap:10px}
-.asset-list li{font-size:12.5px;color:var(--muted);line-height:1.45}
-.asset-list b{display:block;color:var(--ink);font-size:13px;margin-bottom:1px}
-.resource-link{color:var(--teal-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.resource-link:hover{color:var(--teal)}
-.asset-empty{font-size:12.5px;color:var(--muted);font-style:italic}
+.delivery-activities h2,.delivery-support h2{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:#8a969f;margin:0 0 16px;max-width:none;
+}
+.delivery-activities{padding:0}
+.delivery-activity-list{
+  position:relative;list-style:none;display:grid;gap:14px;
+  padding-left:44px;counter-reset:delivery-step;
+}
+.delivery-activity-list::before{
+  content:"";position:absolute;left:13px;top:18px;bottom:18px;width:2px;background:#e0e8e7;
+}
+.delivery-activity{
+  position:relative;min-height:94px;border:1px solid var(--line);border-radius:8px;
+  background:#fff;padding:17px 20px;box-shadow:0 8px 26px -28px rgba(11,31,51,.8);
+}
+.delivery-activity::before{
+  content:"";position:absolute;left:-37px;top:32px;width:12px;height:12px;
+  border:3px solid var(--teal);border-radius:50%;background:#fff;z-index:2;
+}
+.delivery-activity.is-complete::before{background:var(--teal)}
+.delivery-activity .step-label{
+  display:block;margin-bottom:4px;font-size:11px;font-weight:700;color:#a2abb4;
+}
+.delivery-activity b{display:block;color:var(--ink);font-size:15px;line-height:1.25;margin-bottom:3px}
+.delivery-activity span:last-child{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+.delivery-support{align-self:start}
+.support-list{display:grid;gap:10px}
+.support-card{
+  display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;
+  border:1px solid #b9e3db;border-radius:8px;background:#eaf8f6;
+  padding:13px 14px;color:#245f59;min-height:70px;
+}
+a.support-card:hover{border-color:var(--teal);background:#def4f1;color:#144f49}
+.support-arrow{
+  width:24px;height:24px;border-radius:6px;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:15px;line-height:1;margin-top:1px;
+}
+.support-card b{display:block;font-size:14px;line-height:1.25;color:var(--teal-deep);margin-bottom:2px}
+.support-card span:last-child{display:block;font-size:12.5px;color:#39736e;line-height:1.35}
+.stage-outcome{
+  margin-top:22px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  padding:17px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;
+}
+.outcome-check{
+  width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:800;
+}
+.stage-outcome b{
+  display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:#8a969f;margin-bottom:4px;
+}
+.stage-outcome p{font-size:13.5px;color:var(--ink);line-height:1.45}
 
 /* ---- Country case studies ---- */
 .case-study-list{display:grid;gap:34px}
@@ -165,22 +225,42 @@
 .partner-cta h3{font-size:22px;margin-bottom:7px}
 .partner-cta p{color:#9fb4c8;font-size:14px;max-width:64ch}
 
+@media(max-width:1040px){
+  .delivery-page .nlinks{
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px -18px rgba(11,31,51,.35);
+  }
+  .delivery-page .nlinks a:hover{background:#f3f8f8;color:var(--ink)}
+  .delivery-page .nlinks a.active{border-radius:0;padding:13px 32px;color:#fff}
+  .delivery-page .nbtn{color:var(--teal-deep) !important}
+}
 @media(max-width:940px){
   .standards-grid{grid-template-columns:repeat(2,1fr)}
-  .activity{grid-template-columns:1fr}
-  .activity-title{border-bottom:1px solid var(--line)}
   .case-overview,.case-details{grid-template-columns:1fr}
+  .delivery-stage-rail{grid-template-columns:1fr 1fr}
+  .delivery-stage-tab:nth-child(2n){border-right:0}
+  .delivery-stage-tab:not(:last-child)::before,
+  .delivery-stage-tab:not(:last-child)::after{display:none}
+  .delivery-stage-layout{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   .page-intro .wrap{padding-top:58px;padding-bottom:58px}
+  .delivery-intro .wrap{padding-top:34px;padding-bottom:28px}
   .content-section{padding:58px 0 70px}
+  .delivery-section{padding:24px 0 54px}
   .section-head{grid-template-columns:1fr;gap:12px}
   .directory-grid{grid-template-columns:1fr}
-  .stage summary{grid-template-columns:44px minmax(0,1fr) 28px;padding:18px 16px;gap:11px}
-  .stage summary::before{width:40px;height:40px}
-  .stage-body{padding:22px 16px 26px}
-  .asset-columns{grid-template-columns:1fr}
-  .asset-group + .asset-group{border-left:0;border-top:1px solid var(--line)}
+  .delivery-guide{border-radius:10px}
+  .delivery-stage-rail{grid-template-columns:1fr;margin:18px}
+  .delivery-stage-tab{border-right:0;border-bottom:1px solid var(--line);min-height:62px;padding:14px 18px}
+  .delivery-stage-tab:last-child{border-bottom:0}
+  .delivery-stage-objective{margin:0 18px 22px;font-size:14px}
+  .delivery-stage-layout{padding:0 18px;gap:26px}
+  .delivery-activity-list{padding-left:34px}
+  .delivery-activity-list::before{left:9px}
+  .delivery-activity{padding:15px 16px}
+  .delivery-activity::before{left:-31px}
+  .support-card{grid-template-columns:30px minmax(0,1fr)}
   .case-overview,.case-details{padding:25px 20px}
   .outcome-grid{grid-template-columns:1fr}
   .case-cta{align-items:flex-start;flex-direction:column}

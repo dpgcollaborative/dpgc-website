@@ -116,8 +116,27 @@ if (proposalPages.join(',') !== 'case-studies.html,index.html,journey.html,partn
 const procurement = await readFile(path.join(proposalDir, 'procurement.html'), 'utf8');
 const partners = await readFile(path.join(proposalDir, 'partners.html'), 'utf8');
 const caseStudies = await readFile(path.join(proposalDir, 'case-studies.html'), 'utf8');
-if ((procurement.match(/<details class="stage"/g) || []).length !== 5) {
-  throw new Error('Procurement guide must contain five stages.');
+if (!procurement.includes('<h1>Delivery guide</h1>')) {
+  throw new Error('Delivery guide page must use the Delivery guide title.');
+}
+if ((procurement.match(/class="delivery-stage-tab/g) || []).length !== 5) {
+  throw new Error('Delivery guide must contain five stage tabs.');
+}
+if ((procurement.match(/data-delivery-stage-panel="/g) || []).length !== 5) {
+  throw new Error('Delivery guide must contain five stage panels.');
+}
+for (const requiredText of ['Government activities', 'Collaborative support', 'Stage outcome']) {
+  if (!procurement.includes(requiredText)) {
+    throw new Error(`Delivery guide is missing the ${requiredText} region.`);
+  }
+}
+if (!procurement.includes('data-delivery-stage-panel="implement"')
+  || !procurement.includes('Complete analysis and design')
+  || !procurement.includes('People &amp; organisation guidance')) {
+  throw new Error('Delivery guide must restore the methodology overview for the Implement stage.');
+}
+if (procurement.includes('<details class="stage"')) {
+  throw new Error('Delivery guide should use the overview layout, not the accordion roadmap.');
 }
 if ((partners.match(/<article class="partner-card"/g) || []).length !== 8) {
   throw new Error('Partner directory must contain eight listings.');
@@ -187,7 +206,18 @@ if (/\b(?:illustrative|fictional|example|proposal|claimed)\b/i.test(caseMainAndF
   throw new Error('Case-study qualifiers must appear only in the top concept banner.');
 }
 if ((procurement.match(/href="case-studies\.html"/g) || []).length < 4) {
-  throw new Error('Procurement guide must link its case-study resources to the case studies page.');
+  throw new Error('Delivery guide must link its case-study resources to the case studies page.');
+}
+
+const sourceBase = await readFile(path.join(root, 'site', 'assets', 'css', 'base.css'), 'utf8');
+for (const sourcePage of ['index.html', 'journey.html']) {
+  const sourceHtml = await readFile(path.join(root, 'site', sourcePage), 'utf8');
+  if (sourceHtml.includes('<!-- proposal:start -->') && !sourceHtml.includes('data-proposal-only')) {
+    throw new Error(`Source preview page is missing proposal-only guards: ${sourcePage}.`);
+  }
+}
+if (!sourceBase.includes('html:not([data-site-variant="proposal"]) [data-proposal-only]')) {
+  throw new Error('Base styles must hide proposal-only blocks in direct source previews.');
 }
 
 for (const filename of emittedHtml) {
