@@ -54,4 +54,7 @@
 .door p{font-size:14px;color:#9fb4c8}
 .door .go{margin-top:auto;padding-top:14px;font-size:13.5px;color:#fff;font-weight:500;display:flex;align-items:center;gap:7px}
 .door .go svg{width:14px;height:14px}
+.dcontact{margin-top:30px;font-size:15px;color:#9fb4c8;max-width:66ch}
+.dcontact a{color:#5fd6d6;border-bottom:1px solid rgba(95,214,214,.4);white-space:nowrap}
+.dcontact a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.6)}
 @media(max-width:780px){.dgrid{grid-template-columns:1fr}}
